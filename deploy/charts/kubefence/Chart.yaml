@@ -1,0 +1,17 @@
+apiVersion: v2
+name: kubefence
+description: A Helm chart for KubeFence - Kubernetes API Attack Surface Reduction
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - kubernetes
+  - security
+  - rbac
+  - api
+home: https://github.com/kubefence/kubefence
+sources:
+  - https://github.com/kubefence/kubefence
+maintainers:
+  - name: KubeFence Team
+    email: team@kubefence.io

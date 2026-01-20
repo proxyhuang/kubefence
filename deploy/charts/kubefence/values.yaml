@@ -1,0 +1,83 @@
+global:
+  imageRegistry: docker.io
+  imagePullSecrets: []
+
+replicaCount: 1
+
+image:
+  registry: docker.io
+  repository: kubefence/kubefence
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  fsGroup: 65532
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+    - ALL
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+nodeSelector: {}
+tolerations: []
+
+affinity: {}
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+rbac:
+  create: true
+
+admissionWebhook:
+  enabled: true
+  port: 9443
+  failurePolicy: Fail
+  timeoutSeconds: 30
+
+apiServer:
+  port: 8080
+  targetPort: 8080
+
+database:
+  host: ""
+  port: 5432
+  user: kubefence
+  password: ""
+  name: kubefence
+  sslmode: disable

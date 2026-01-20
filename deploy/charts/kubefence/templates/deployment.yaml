@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kubefence
+  labels:
+    app: kubefence
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kubefence
+  template:
+    metadata:
+      labels:
+        app: kubefence
+    spec:
+      serviceAccountName: kubefence-controller
+      containers:
+      - name: kubefence
+        image: "kubefence/kubefence:0.1.0"
+        ports:
+        - name: http
+          containerPort: 8080
+        - name: webhook
+          containerPort: 9443
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        env:
+        - name: DATABASE_HOST
+          value: "postgres"
+        - name: DATABASE_PORT
+          value: "5432"
+        - name: DATABASE_USER
+          value: "kubefence"
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: kubefence-database
+              key: password
+        - name: DATABASE_NAME
+          value: "kubefence"
+        - name: DATABASE_SSLMODE
+          value: "disable"
